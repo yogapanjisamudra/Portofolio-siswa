@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Landing Page Portofolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #000000, #5a189a);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      background: rgba(0, 0, 0, 0.65);
+      padding: 30px;
+      border-radius: 15px;
+      display: flex;
+      gap: 30px;
+    }
+
+    /* LOGIN */
+    .login {
+      flex: 1;
+    }
+
+    .login h2 {
+      margin-bottom: 20px;
+      color: #c77dff;
+    }
+
+    .login input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+    }
+
+    .login button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #7b2cbf;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .login button:hover {
+      background: #9d4edd;
+      transform: scale(1.05);
+    }
+
+    /* PROFILE (AWALNYA DISIMPAN) */
+    .profile {
+      flex: 2;
+      display: none;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .profile img {
+      width: 220px;
+      border-radius: 15px;
+      border: 3px solid #9d4edd;
+      transition: 0.3s;
+    }
+
+    .profile img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #9d4edd;
+    }
+
+    .biodata h3 {
+      color: #e0aaff;
+      margin-bottom: 10px;
+    }
+
+    .biodata p {
+      margin-bottom: 8px;
+    }
+
+    .buttons {
+      margin-top: 15px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .buttons button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      background: #5a189a;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .buttons button:hover {
+      background: #9d4edd;
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .profile {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- LOGIN -->
+    <div class="login">
+      <h2>Login</h2>
+      <input type="text" id="username" placeholder="Username" />
+      <input type="password" id="password" placeholder="Password" />
+      <button onclick="login()">Masuk</button>
+    </div>
+
+    <!-- PROFILE (MUNCUL SETELAH LOGIN) -->
+    <div class="profile" id="profile">
+      <img src="Yoga.jpg" alt="Foto Profil" />
+      <div class="biodata">
+        <h3>Biodata Diri</h3>
+        <p><strong>Nama:</strong> Yoga</p>
+        <p><strong>Status:</strong> Pelajar</p>
+        <p><strong>Minat:</strong> Teknologi & Web Development</p>
+        <div class="buttons">
+          <button onclick="hubungi()">Hubungi Saya</button>
+          <button onclick="terimakasih()">Klik Saya</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function login() {
+      const user = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+      const profile = document.getElementById('profile');
+
+      if (user === '' || pass === '') {
+        alert('Username dan password harus diisi');
+      } else if (user === 'yoga' && pass === '12345') {
+        alert('Login berhasil');
+        profile.style.display = 'flex';
+        document.querySelector('.login').style.display = 'none';
+      } else {
+        alert('Username atau password salah');
+        profile.style.display = 'none';
+      }
+    }
+
+    function hubungi() {
+      alert('Silakan hubungi saya melalui media sosial');
+    }
+
+    function terimakasih() {
+      alert('Terimakasih sudah mengunjungi portofolio saya');
+    }
+  </script>
+</body>
+</html>

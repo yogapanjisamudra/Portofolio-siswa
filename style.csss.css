@@ -1,0 +1,120 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #000000, #5a189a);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.container {
+  width: 90%;
+  max-width: 1000px;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 30px;
+  border-radius: 15px;
+  display: flex;
+  gap: 30px;
+}
+
+/* LOGIN */
+.login {
+  flex: 1;
+}
+
+.login h2 {
+  color: #c77dff;
+  margin-bottom: 20px;
+}
+
+.login input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: none;
+}
+
+.login button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #7b2cbf;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login button:hover {
+  background: #9d4edd;
+  transform: scale(1.05);
+}
+
+/* PROFILE */
+.profile {
+  flex: 2;
+  display: none;
+  align-items: center;
+  gap: 20px;
+}
+
+.profile img {
+  width: 220px;
+  border-radius: 15px;
+  border: 3px solid #9d4edd;
+  transition: 0.3s;
+}
+
+.profile img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #9d4edd;
+}
+
+.biodata h3 {
+  color: #e0aaff;
+  margin-bottom: 10px;
+}
+
+.buttons {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+}
+
+.buttons button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  background: #5a189a;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.buttons button:hover {
+  background: #9d4edd;
+  transform: translateY(-3px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .profile {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+
